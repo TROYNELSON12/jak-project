@@ -393,6 +393,7 @@
 
 (defmethod handle-events ((this net-player) (arg0 process) (arg1 int) (arg2 symbol) (arg3 event-message-block))
   (local-vars (v0-0 object))
+  (format #t "~S~%" arg2)
   (with-pp
     (case arg2
       (('game-finished)
@@ -1034,6 +1035,7 @@
     self
     (cond
       ((and (>= arg0 0) (< arg0 16))
+       (set! *ap-target* (the net-player self))
        (if *net-mgr*
            (-> *net-mgr* game-state local-machine-idx)
            0
@@ -1053,6 +1055,7 @@
 (defun clear-local-players ()
   (dotimes (v1-0 24)
     (set! (-> *net-players* v1-0) #f)
+    (set! *ap-target* #f)
     )
   (update-active-net-players)
   0

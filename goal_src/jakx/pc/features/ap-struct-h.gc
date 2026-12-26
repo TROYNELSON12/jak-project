@@ -49,6 +49,8 @@
 
 (define-extern *ap-info-jakx* ap-info-jakx)
 
+(define-perm *ap-target* net-player #f)
+
 (define-extern ap-verify-game-completed! (function uint symbol))
 
 (define-extern ap-item-received! (function symbol symbol))
