@@ -20,7 +20,238 @@
 )
 
 (defun ap-item-received! ((item symbol))
-  #f
+  (case item
+    ;;cups
+    (('cup-red)
+
+    )
+    (('cup-green)
+
+    )
+    (('cup-blue)
+
+    )
+    (('cup-yellow)
+
+    )
+
+    ;;cars
+    (('car-falcon)
+
+    )
+    (('car-possum)
+
+    )
+    (('car-bobcat)
+
+    )
+    (('car-cougar)
+
+    )
+    (('car-wombat)
+
+    )
+    (('car-leopard)
+
+    )
+    (('car-wolf)
+
+    )
+    (('car-panther)
+
+    )
+    (('car-tiger)
+
+    )
+    (('car-bear)
+
+    )
+    (('car-gila)
+
+    )
+    (('car-cheetah)
+
+    )
+    (('car-snake)
+
+    )
+    (('car-mongoose)
+
+    )
+    (('car-daxtermobile)
+
+    )
+
+    ;;tracks
+    (('track-kras)
+
+    )
+    (('track-docks)
+
+    )
+    (('track-drome)
+
+    )
+    (('track-dockkra)
+
+    )
+    (('track-dromdoc)
+
+    )
+    (('track-kratour)
+
+    )
+    (('track-coliseum)
+
+    )
+    (('track-kcross)
+
+    )
+    (('track-jungle)
+
+    )
+    (('track-haven)
+
+    )
+    (('track-sewer)
+
+    )
+    (('track-havjung)
+
+    )
+    (('track-havsew)
+
+    )
+    (('track-havtour)
+
+    )
+    (('track-atoll)
+
+    )
+    (('track-cliffs)
+
+    )
+    (('track-spargus)
+
+    )
+    (('track-canyon)
+
+    )
+    (('track-temple)
+
+    )
+    (('track-canspar)
+
+    )
+    (('track-spartem)
+
+    )
+    (('track-spatour)
+
+    )
+    (('track-desarena)
+
+    )
+    (('track-desisle)
+
+    )
+    (('track-snow)
+
+    )
+    (('track-peak)
+
+    )
+    (('track-ice)
+
+    )
+    (('track-iceberg)
+
+    )
+    (('track-icepass)
+
+    )
+    (('track-icetour)
+
+    )
+    (('track-snobowl)
+
+    )
+    (('track-fort)
+
+    )
+
+    ;;drivers
+    (('driver-jak)
+
+    )
+    (('driver-ashelin)
+
+    )
+    (('driver-razer)
+
+    )
+    (('driver-klever)
+
+    )
+    (('driver-kiera)
+
+    )
+    (('driver-thug-a)
+
+    )
+    (('driver-thug-b)
+
+    )
+    (('driver-thug-c)
+
+    )
+    (('driver-taryn)
+
+    )
+    (('driver-torn)
+
+    )
+    (('driver-sig)
+
+    )
+    (('driver-ur-86)
+
+    )
+    (('driver-kaeden)
+
+    )
+    (('driver-rayn)
+
+    )
+    (('driver-ratchet)
+
+    )
+    (('driver-jaka)
+
+    )
+    (('driver-jakb)
+
+    )
+    (('driver-jakc)
+
+    )
+    (('driver-daxter)
+
+    )
+    (('driver-gtblitz)
+
+    )
+    (('driver-pecker)
+
+    )
+    (('driver-ximon)
+
+    )
+    (('driver-osmo)
+
+    )
+  )
+  #t
 )
 
 (defun ap-deathlink-received! ((chosen-death symbol))
