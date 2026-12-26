@@ -1,6 +1,9 @@
 ;;-*-Lisp-*-
 (in-package goal)
 
+(define-extern wvehicle type)
+(declare-type wvehicle vehicle)
+
 ;; Connection status enum for Archipelago
 (defenum ap-connection-status
   :type uint32
@@ -49,7 +52,7 @@
 
 (define-extern *ap-info-jakx* ap-info-jakx)
 
-(define-perm *ap-target* net-player #f)
+(define-perm *ap-target* wvehicle #f)
 
 (define-extern ap-verify-game-completed! (function uint symbol))
 

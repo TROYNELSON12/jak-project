@@ -1035,7 +1035,18 @@
     self
     (cond
       ((and (>= arg0 0) (< arg0 16))
-       (set! *ap-target* (the net-player self))
+        (when (= (/ arg0 2) (if *net-mgr* (-> *net-mgr* game-state local-machine-idx) 0))
+          (format 0 "Setting *ap-target*!~%")
+          (when *ap-target*
+            (format 0 "Current value: ~S~%" *ap-target*)
+            (format 0 "Is null? ~S~%" (= *ap-target* #f))
+          )
+          (set! *ap-target* (the-as wvehicle (handle->process (-> self vehicle))))
+          (when *ap-target*
+            (format 0 "New value: ~S~%" *ap-target*)
+            (format 0 "Is null? ~S~%" (= *ap-target* #f))
+          )
+        )
        (if *net-mgr*
            (-> *net-mgr* game-state local-machine-idx)
            0

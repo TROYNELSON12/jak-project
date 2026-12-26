@@ -23,6 +23,13 @@
   #f
 )
 
+(defun ap-deathlink-received! ((chosen-death symbol))
+  (when *ap-target*
+    (send-event *ap-target* 'go-die)
+  )
+  #t
+)
+
 (defun ap-trap-received! ((chosen-death symbol))
   (when (and  (> (-> *ap-info-jakx* trap-duration) 0.0)
               ;; Maybe check that tutorial is done?
