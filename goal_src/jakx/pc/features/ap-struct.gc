@@ -1,0 +1,33 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+(define *ap-info-jakx* (new 'static 'ap-info-jakx))
+(pc-get-archipelago-struct)
+
+;; Initialize connection status to default (0)
+(set! (-> *ap-info-jakx* connection-status) (ap-connection-status default))
+
+;; Setup markers
+(charp<-string (-> *ap-info-jakx* end-marker) "end")
+
+;; ****************************************************************************
+;; **** This number must match expected_memory_version in MemoryReader.py! ****
+;; ****************************************************************************
+(set! (-> *ap-info-jakx* version) 1)
+
+(defun ap-verify-game-completed! ((arg0 uint))
+  #f
+)
+
+(defun ap-item-received! ((item symbol))
+  #f
+)
+
+(defun ap-trap-received! ((chosen-death symbol))
+  (when (and  (> (-> *ap-info-jakx* trap-duration) 0.0)
+              ;; Maybe check that tutorial is done?
+              (zero? (-> *ap-info-jakx* completed)))
+
+  )
+  #f
+)

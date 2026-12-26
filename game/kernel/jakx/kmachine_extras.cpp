@@ -16,6 +16,7 @@
 namespace jakx {
 namespace kmachine_extras {
 AutoSplitterBlock g_auto_splitter_block_jakx;
+ArchipelagoBlock g_archipelago_block_jakx;
 
 namespace {
 std::string discord_string(u32 goal_str) {
@@ -238,6 +239,11 @@ inline bool symbol_to_bool(const u32 symptr) {
 void init_autosplit_struct() {
   g_auto_splitter_block_jakx.pointer_to_symbol =
       (u64)g_ee_main_mem + (u64)intern_from_c(-1, 0, "*autosplit-info-jakx*")->value();
+}
+
+void init_archipelago_struct() {
+  g_archipelago_block_jakx.pointer_to_symbol =
+      (u64)g_ee_main_mem + (u64)intern_from_c(-1, 0, "*ap-info-jakx*")->value();
 }
 
 // TODO - currently using a single mutex for all background task synchronization
