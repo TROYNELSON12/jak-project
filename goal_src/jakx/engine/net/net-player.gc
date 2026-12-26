@@ -1055,8 +1055,8 @@
 (defun clear-local-players ()
   (dotimes (v1-0 24)
     (set! (-> *net-players* v1-0) #f)
-    (set! *ap-target* #f)
     )
+  (set! *ap-target* #f)
   (update-active-net-players)
   0
   )
