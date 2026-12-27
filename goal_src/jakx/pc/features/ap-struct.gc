@@ -255,8 +255,9 @@
 )
 
 (defun ap-deathlink-received! ((chosen-death symbol))
-  (when *ap-target*
-    (send-event *ap-target* 'go-die)
+  (if *ap-target*
+    (send-event *ap-target* 'kill-vehicle)
+    (format #t "Deathlink recieved with no target!")
   )
   #t
 )
