@@ -52,7 +52,8 @@
 
 (define-extern *ap-info-jakx* ap-info-jakx)
 
-(define-perm *ap-target* wvehicle #f)
+(define-perm *ap-target* net-player #f)
+(define-perm *ap-target-vehicle* wvehicle #f)
 
 (define-extern ap-verify-game-completed! (function uint symbol))
 

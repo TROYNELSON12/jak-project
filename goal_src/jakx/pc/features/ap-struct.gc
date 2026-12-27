@@ -255,9 +255,27 @@
 )
 
 (defun ap-deathlink-received! ((chosen-death symbol))
+  (format 0 "Attempting *ap-target*.~%")
   (if *ap-target*
     (send-event *ap-target* 'kill-vehicle)
-    (format #t "Deathlink recieved with no target!")
+    (format 0 "Deathlink 1 recieved with no target!~%")
+  )
+  (format 0 "Attempting *ap-target-vehicle*.~%")
+  (if *ap-target-vehicle*
+    (send-event *ap-target-vehicle* 'go 'explode)
+    (format 0 "Deathlink 2 recieved with no target!~%")
+  )
+  (when *ap-target*
+    (format 0 "Attempting to get *ap-target* vehicle.~%")
+    (if (-> *ap-target* vehicle)
+      (let ((vehicle (get-vehicle *ap-target*)))
+        (when vehicle
+          (format 0 "Attempting *ap-target* vehicle.~%")
+          (send-event vehicle 'go 'explode)
+        )
+      )
+      (format 0 "*ap-target* vehicle is null!")
+    )
   )
   #t
 )
