@@ -148,13 +148,13 @@
      )
     (('cup2)
      (cond
-       ((and (= 3 (-> *game-info* grand-prix 0 trophy)) (!= *kernel-boot-message* 'preview))
+       ((and (ap-cup-received? 1) (!= *kernel-boot-message* 'preview))
         (send-event this 'enabled)
         (cond
-          ((and (= 3 (-> *game-info* grand-prix 2 trophy)) (!= *kernel-boot-message* 'preview))
+          ((and (ap-cup-received? 3) (!= *kernel-boot-message* 'preview))
            (set! (-> this info-ptr down-index-modifier) 2)
            )
-          ((and (= 3 (-> *game-info* grand-prix 1 trophy)) (!= *kernel-boot-message* 'preview))
+          ((and (ap-cup-received? 2) (!= *kernel-boot-message* 'preview))
            (set! (-> this info-ptr down-index-modifier) 1)
            )
           (else
@@ -170,10 +170,10 @@
      )
     (('cup3)
      (cond
-       ((and (= 3 (-> *game-info* grand-prix 1 trophy)) (!= *kernel-boot-message* 'preview))
+       ((and (ap-cup-received? 2) (!= *kernel-boot-message* 'preview))
         (send-event this 'enabled)
         (cond
-          ((and (= 3 (-> *game-info* grand-prix 2 trophy)) (!= *kernel-boot-message* 'preview))
+          ((and (ap-cup-received? 3) (!= *kernel-boot-message* 'preview))
            (set! (-> this info-ptr right-index-modifier) 1)
            )
           (else
@@ -188,7 +188,7 @@
        )
      )
     (('cup4)
-     (if (and (= 3 (-> *game-info* grand-prix 2 trophy)) (!= *kernel-boot-message* 'preview))
+     (if (and (ap-cup-received? 3) (!= *kernel-boot-message* 'preview))
          (send-event this 'enabled)
          (send-event this 'disabled)
          )
