@@ -19,70 +19,8 @@
   #f
 )
 
-(defun ap-item-received! ((item symbol))
+(defun ap-track-received! ((item symbol))
   (case item
-    ;;cups
-    (('cup-red)
-
-    )
-    (('cup-green)
-
-    )
-    (('cup-blue)
-
-    )
-    (('cup-yellow)
-
-    )
-
-    ;;cars
-    (('car-falcon)
-
-    )
-    (('car-possum)
-
-    )
-    (('car-bobcat)
-
-    )
-    (('car-cougar)
-
-    )
-    (('car-wombat)
-
-    )
-    (('car-leopard)
-
-    )
-    (('car-wolf)
-
-    )
-    (('car-panther)
-
-    )
-    (('car-tiger)
-
-    )
-    (('car-bear)
-
-    )
-    (('car-gila)
-
-    )
-    (('car-cheetah)
-
-    )
-    (('car-snake)
-
-    )
-    (('car-mongoose)
-
-    )
-    (('car-daxtermobile)
-
-    )
-
-    ;;tracks
     (('track-kras)
 
     )
@@ -179,8 +117,81 @@
     (('track-fort)
 
     )
+  )
+  #t
+)
 
-    ;;drivers
+(defun ap-car-received! ((item symbol))
+  (case item
+    (('car-falcon)
+
+    )
+    (('car-possum)
+
+    )
+    (('car-bobcat)
+
+    )
+    (('car-cougar)
+
+    )
+    (('car-wombat)
+
+    )
+    (('car-leopard)
+
+    )
+    (('car-wolf)
+
+    )
+    (('car-panther)
+
+    )
+    (('car-tiger)
+
+    )
+    (('car-bear)
+
+    )
+    (('car-gila)
+
+    )
+    (('car-cheetah)
+
+    )
+    (('car-snake)
+
+    )
+    (('car-mongoose)
+
+    )
+    (('car-daxtermobile)
+
+    )
+  )
+  #t
+)
+
+(defun ap-cup-received! ((item symbol))
+  (case item
+    (('cup-red)
+      (set! (-> *ap-info-jakx* cups-recieved 0) 1)
+    )
+    (('cup-green)
+      (set! (-> *ap-info-jakx* cups-recieved 1) 1)
+    )
+    (('cup-blue)
+      (set! (-> *ap-info-jakx* cups-recieved 2) 1)
+    )
+    (('cup-yellow)
+      (set! (-> *ap-info-jakx* cups-recieved 3) 1)
+    )
+  )
+  #t
+)
+
+(defun ap-driver-received! ((item symbol))
+  (case item
     (('driver-jak)
 
     )
@@ -254,6 +265,10 @@
   #t
 )
 
+(defun ap-cup-received? ((cup int))
+  (nonzero? (-> *ap-info-jakx* cups-recieved cup))
+)
+
 (defun ap-deathlink-received! ((chosen-death symbol))
   (format 0 "Attempting *ap-target*.~%")
   (if *ap-target*
@@ -264,18 +279,6 @@
   (if *ap-target-vehicle*
     (send-event *ap-target-vehicle* 'go 'explode)
     (format 0 "Deathlink 2 recieved with no target!~%")
-  )
-  (when *ap-target*
-    (format 0 "Attempting to get *ap-target* vehicle.~%")
-    (if (-> *ap-target* vehicle)
-      (let ((vehicle (get-vehicle *ap-target*)))
-        (when vehicle
-          (format 0 "Attempting *ap-target* vehicle.~%")
-          (send-event vehicle 'go 'explode)
-        )
-      )
-      (format 0 "*ap-target* vehicle is null!")
-    )
   )
   #t
 )

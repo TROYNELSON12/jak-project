@@ -24,29 +24,35 @@
 (deftype ap-info-jakx (structure)
   (
     ;; Memory Struct Version
-    (version              uint32)
+    (version                uint32)
 
     ;; Connection Status
-    (connection-status               ap-connection-status)
-    (slot-name                       uint8 16)
-    (slot-seed                       uint8 8)
+    (connection-status      ap-connection-status)
+    (slot-name              uint8 16)
+    (slot-seed              uint8 8)
+
+    (events-checked         uint8 181)
+    (tracks-recieved        uint8 1)
+    (cars-recieved          uint8 1)
+    (cups-recieved          uint8 4)
+    (drivers-recieved       uint8 1)
 
     ;; Completion Information
-    (completion-goal                 uint8)
-    (completion-goal-type            ap-completion-type)
-    (completion-goal-value           uint32)
-    (completed                       uint8)
+    (completion-goal        uint8)
+    (completion-goal-type   ap-completion-type)
+    (completion-goal-value  uint32)
+    (completed              uint8)
 
     ;; Deathlink Information
-    (death-count                     uint32)
-    (cause-of-death                  uint8)
-    (deathlink-enabled               uint8)
+    (death-count            uint32)
+    (cause-of-death         uint8)
+    (deathlink-enabled      uint8)
 
     ;; Trap Information
-    (trap-duration                   float)
+    (trap-duration          float)
 
     ;; End Marker
-    (end-marker           uint8 4)
+    (end-marker             uint8 4)
   )
 )
 
@@ -57,7 +63,15 @@
 
 (define-extern ap-verify-game-completed! (function uint symbol))
 
-(define-extern ap-item-received! (function symbol symbol))
+(define-extern ap-track-received! (function symbol symbol))
+(define-extern ap-car-received! (function symbol symbol))
+(define-extern ap-cup-received! (function symbol symbol))
+(define-extern ap-driver-received! (function symbol symbol))
+
+(define-extern ap-track-received? (function symbol symbol))
+(define-extern ap-car-received? (function symbol symbol))
+(define-extern ap-cup-received? (function int symbol))
+(define-extern ap-driver-received? (function symbol symbol))
 
 (define-extern ap-deathlink-received! (function symbol symbol))
 
