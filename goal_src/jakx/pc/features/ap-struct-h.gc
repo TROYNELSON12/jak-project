@@ -76,4 +76,4 @@
 
 (define-extern ap-set-connection-status! (function ap-connection-status ap-connection-status))
 
-(define-extern ap-get-target (function int net-player))
+(define-extern ap-get-local-player (function int net-player))
