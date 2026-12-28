@@ -256,8 +256,6 @@
   "game-task.o"
   "lobby-dma.o"
   "settings.o"
-  "ap-struct-h.o" ;; added
-  "ap-struct.o" ;; added
   "autosplit-h.o" ;; added
   "autosplit.o" ;; added
   "popup-menu-h.o" ;; added
@@ -680,5 +678,7 @@
   "race-ai-tuning.o"
   "minimap.o"
   "entity-debug.o" ;; added
+  "ap-struct-h.o" ;; added
+  "ap-struct.o" ;; added
   "jakx-init.o"
  ))
