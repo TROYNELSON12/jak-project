@@ -6298,7 +6298,7 @@
 (defmethod fill-vehicle-list ((this lobby-menu-manager))
   (let ((v1-0 0))
     (dotimes (a0-1 (-> *net-vehicles* length))
-      (when (logtest? (-> *game-info* car-info data (-> *net-vehicles* a0-1 ct) flags) (car-info-flag cif0))
+      (when (ap-car-received? a0-1)
         (cond
           ((and (logtest? *lobby-adv-cup* (game-task-node-flag cup1 cup2 cup3)) (= *game-mode* 'adventure))
            (when (logtest? *lobby-adv-cup* (-> *net-vehicles* a0-1 cup-mask))

@@ -33,7 +33,7 @@
 
     (events-checked         uint8 181)
     (tracks-recieved        uint8 1)
-    (cars-recieved          uint8 1)
+    (cars-recieved          uint8 15)
     (cups-recieved          uint8 4)
     (drivers-recieved       uint8 1)
 
@@ -69,7 +69,7 @@
 (define-extern ap-driver-received! (function symbol symbol))
 
 (define-extern ap-track-received? (function symbol symbol))
-(define-extern ap-car-received? (function symbol symbol))
+(define-extern ap-car-received? (function int symbol))
 (define-extern ap-cup-received? (function int symbol))
 (define-extern ap-driver-received? (function symbol symbol))
 

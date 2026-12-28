@@ -124,49 +124,49 @@
 (defun ap-car-received! ((item symbol))
   (case item
     (('car-falcon)
-
+      (set! (-> *ap-info-jakx* cars-recieved (vehicle-type falcon)) 1)
     )
     (('car-possum)
-
+      (set! (-> *ap-info-jakx* cars-recieved (vehicle-type possum)) 1)
     )
     (('car-bobcat)
-
+      (set! (-> *ap-info-jakx* cars-recieved (vehicle-type bobcat)) 1)
     )
     (('car-cougar)
-
+      (set! (-> *ap-info-jakx* cars-recieved (vehicle-type cougar)) 1)
     )
     (('car-wombat)
-
+      (set! (-> *ap-info-jakx* cars-recieved (vehicle-type wombat)) 1)
     )
     (('car-leopard)
-
+      (set! (-> *ap-info-jakx* cars-recieved (vehicle-type leopard)) 1)
     )
     (('car-wolf)
-
+      (set! (-> *ap-info-jakx* cars-recieved (vehicle-type wolf)) 1)
     )
     (('car-panther)
-
+      (set! (-> *ap-info-jakx* cars-recieved (vehicle-type panther)) 1)
     )
     (('car-tiger)
-
+      (set! (-> *ap-info-jakx* cars-recieved (vehicle-type tiger)) 1)
     )
     (('car-bear)
-
+      (set! (-> *ap-info-jakx* cars-recieved (vehicle-type bear)) 1)
     )
     (('car-gila)
-
+      (set! (-> *ap-info-jakx* cars-recieved (vehicle-type gila)) 1)
     )
     (('car-cheetah)
-
+      (set! (-> *ap-info-jakx* cars-recieved (vehicle-type cheetah)) 1)
     )
     (('car-snake)
-
+      (set! (-> *ap-info-jakx* cars-recieved (vehicle-type snake)) 1)
     )
     (('car-mongoose)
-
+      (set! (-> *ap-info-jakx* cars-recieved (vehicle-type mongoose)) 1)
     )
     (('car-daxtermobile)
-
+      (set! (-> *ap-info-jakx* cars-recieved (vehicle-type daxtermobile)) 1)
     )
   )
   #t
@@ -263,6 +263,10 @@
     )
   )
   #t
+)
+
+(defun ap-car-received? ((car int))
+  (nonzero? (-> *ap-info-jakx* cars-recieved car))
 )
 
 (defun ap-cup-received? ((cup int))
