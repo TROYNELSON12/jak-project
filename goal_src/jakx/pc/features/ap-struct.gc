@@ -283,11 +283,82 @@
   #t
 )
 
-(defun ap-trap-received! ((chosen-death symbol))
+(defun ap-trap-received! ((trap symbol))
   (when (and  (> (-> *ap-info-jakx* trap-duration) 0.0)
               ;; Maybe check that tutorial is done?
               (zero? (-> *ap-info-jakx* completed)))
+    (let ((ap-target (ap-get-local-player 0)))
+      (when ap-target
+        (let ((target-vehicle (get-vehicle ap-target)))
+          (when target-vehicle
+            (case trap
+              (('driver-san-francisco) ;; 2nd person camera trap | TODO: A lot.
 
+              )
+              (('slipperyt) ;; slippery trap | TODO: Currently does nothing?
+                (process-spawn-function process
+                  (lambda :behavior process ()
+                    (send-event target-vehicle 'oil-slick)
+                    (dotimes (i (- (/ (the int (-> *ap-info-jakx* trap-duration)) 1) 1))
+                      (suspend-for (seconds 1))
+                      (send-event target-vehicle 'oil-slick)
+                    )
+                  )
+                )
+              )
+              (('waymo) ;; ai driver trap | TODO: currently crashes the game
+                (process-spawn-function process
+                  (lambda :behavior process ()
+                    (let ((mode (if (net-play-mode-race? (if *net-world*
+                                                          (the-as net-play-mode (the-as int (-> *net-world* task-node-info net-play-mode)))
+                                                          (net-play-mode artist)
+                                                          )
+                                    )
+                                    'race
+                                    'hostile
+                                    ))
+                          (flags (logclear (-> target-vehicle ai flags)
+                                           (wvehicle-ai-state-flag use-weapons force-physics race-finished))))
+                      (send-event target-vehicle 'go mode)
+                      (set! (-> target-vehicle ai flags) (the-as wvehicle-ai-state-flag flags))
+                    )
+                    (suspend-for (seconds (-> *ap-info-jakx* trap-duration)))
+                    (send-event target-vehicle 'go 'player-control)
+                  )
+                )
+              )
+
+              ;;Copied from Jak 3 AP:
+
+              (('man-in-the-mirror) ;; mirror trap
+                (process-spawn-function process
+                  (lambda :behavior process ()
+                    (logxor! (-> *game-info* secrets) (game-secrets hflip-screen))
+                    (suspend-for (seconds (-> *ap-info-jakx* trap-duration)))
+                    (logxor! (-> *game-info* secrets) (game-secrets hflip-screen))
+                  )
+                )
+              )
+              (('turn-right-to-go-left) ;; reverse controls trap
+                (process-spawn-function process
+                  (lambda :behavior process ()
+                    (set! *ap-reverse-controls?* #t)
+                    (suspend-for (seconds (-> *ap-info-jakx* trap-duration)))
+                    (set! *ap-reverse-controls?* #f)
+                  )
+                )
+              )
+            )
+          )
+          (when (not target-vehicle)
+            (format 0 "Trap recieved with no vehicle!~%")
+          )
+        )
+      )
+      (when (not ap-target)
+        (format 0 "Trap recieved with no target!~%")
+      )
+    )
   )
   #f
 )

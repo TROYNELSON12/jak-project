@@ -150,6 +150,7 @@
 
 
 (define *cheat-mode* #t)
+(define *ap-reverse-controls?* #f)
 
 (deftype hw-cpad (basic)
   ((valid    uint8)
@@ -518,6 +519,10 @@
            (when *cpad-debug*
              (set! (-> s4-0 leftx) (the-as uint 255))
              (set! (-> s4-0 rightx) (the-as uint 255))
+             )
+           (when *ap-reverse-controls?*
+             (set! (-> s4-0 leftx) (the-as uint (- 255 (the-as int (-> s4-0 leftx)))))
+             (set! (-> s4-0 lefty) (the-as uint (- 255 (the-as int (-> s4-0 lefty)))))
              )
            (set! (-> s4-0 stick0-speed) 1.0)
            (cond
