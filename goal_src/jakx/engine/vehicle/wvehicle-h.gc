@@ -286,6 +286,7 @@
    (shake-amount                    float)
    (whoosh-sound-id                 sound-id)
    (sink-sound-id                   sound-id)
+   (deathlink?                      symbol)
    )
   (:state-methods
     hostile
