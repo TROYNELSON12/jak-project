@@ -58,9 +58,6 @@
 
 (define-extern *ap-info-jakx* ap-info-jakx)
 
-(define-perm *ap-target* net-player #f)
-(define-perm *ap-target-vehicle* wvehicle #f)
-
 (define-extern ap-verify-game-completed! (function uint symbol))
 
 (define-extern ap-track-received! (function symbol symbol))
@@ -78,3 +75,5 @@
 (define-extern ap-trap-received! (function symbol symbol))
 
 (define-extern ap-set-connection-status! (function ap-connection-status ap-connection-status))
+
+(define-extern ap-get-target (function int net-player))

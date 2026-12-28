@@ -1034,10 +1034,6 @@
     self
     (cond
       ((and (>= arg0 0) (< arg0 16))
-        ;;Local player check, This will probably cause issues in splitscreen?
-        (when (= (/ arg0 2) (if *net-mgr* (-> *net-mgr* game-state local-machine-idx) 0))
-          (set! *ap-target* self)
-        )
        (if *net-mgr*
            (-> *net-mgr* game-state local-machine-idx)
            0
@@ -1058,8 +1054,6 @@
   (dotimes (v1-0 24)
     (set! (-> *net-players* v1-0) #f)
     )
-  (set! *ap-target* #f)
-  (set! *ap-target-vehicle* #f)
   (update-active-net-players)
   0
   )
@@ -1167,15 +1161,6 @@
 (defmethod on-vehicle-spawn ((this net-player) (arg0 wvehicle))
   (with-pp
     (set! (-> this vehicle) (process->handle arg0))
-
-    (let ((id (-> this player-id)))
-      (when (and (>= id 0) (< id 16)) ;;Not a bot.
-        ;;Local player check, This will probably cause issues in splitscreen?
-        (when (= (/ id 2) (if *net-mgr* (-> *net-mgr* game-state local-machine-idx) 0))
-          (set! *ap-target-vehicle* arg0)
-        )
-      )
-    )
     (set! (-> this last-spawn-time) (the-as time-frame (- (- (if *net-mgr*
                                                                  (-> *net-mgr* game-state time)
                                                                  0

@@ -274,15 +274,11 @@
 )
 
 (defun ap-deathlink-received! ((chosen-death symbol))
-  (format 0 "Attempting *ap-target*.~%")
-  (if *ap-target*
-    (send-event *ap-target* 'kill-vehicle)
-    (format 0 "Deathlink 1 recieved with no target!~%")
-  )
-  (format 0 "Attempting *ap-target-vehicle*.~%")
-  (if *ap-target-vehicle*
-    (send-event *ap-target-vehicle* 'go 'explode)
-    (format 0 "Deathlink 2 recieved with no target!~%")
+  (let ((ap-target (ap-get-local-player 0)))
+    (if ap-target
+      (send-event ap-target 'deathlink-vehicle)
+      (format 0 "Deathlink recieved with no target!~%")
+    )
   )
   #t
 )
@@ -294,4 +290,14 @@
 
   )
   #f
+)
+
+(defun ap-get-local-player ((index int))
+  (let ((player (-> *net-players* (+ (* 2 (if *net-mgr* (-> *net-mgr* game-state local-machine-idx) 0))
+                                     index))))
+    (if (and player (nonzero? player))
+      player
+      (the-as net-player #f)
+    )
+  )
 )
