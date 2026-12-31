@@ -58,6 +58,7 @@
   "traffic-h.o"
   "game-task-h.o"
   "task-control-h.o"
+  "ap-struct-h.o" ;; added
   "car-info-h.o"
   "car-tables.o"
   "capture-h.o"
@@ -678,7 +679,6 @@
   "race-ai-tuning.o"
   "minimap.o"
   "entity-debug.o" ;; added
-  "ap-struct-h.o" ;; added
   "ap-struct.o" ;; added
   "jakx-init.o"
  ))
