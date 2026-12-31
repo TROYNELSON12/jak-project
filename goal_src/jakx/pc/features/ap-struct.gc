@@ -1,6 +1,7 @@
 ;;-*-Lisp-*-
 (in-package goal)
 
+(define-extern ap-get-local-player (function int net-player))
 (define *ap-info-jakx* (new 'static 'ap-info-jakx))
 (pc-get-archipelago-struct)
 
@@ -16,6 +17,10 @@
 (set! (-> *ap-info-jakx* version) 1)
 
 (defun ap-verify-game-completed! ((arg0 uint))
+  #f
+)
+
+(defun ap-task-received! ((task game-task))
   #f
 )
 

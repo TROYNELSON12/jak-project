@@ -1,8 +1,6 @@
 ;;-*-Lisp-*-
 (in-package goal)
 
-(define-extern wvehicle type)
-(declare-type wvehicle vehicle)
 
 ;; Connection status enum for Archipelago
 (defenum ap-connection-status
@@ -47,9 +45,13 @@
     (death-count            uint32)
     (cause-of-death         uint8)
     (deathlink-enabled      uint8)
+    (deathlink-amnesty      uint8)
 
     ;; Trap Information
+    (traps-enabled          uint8)
     (trap-duration          float)
+
+    (hero-mode              uint8)
 
     ;; End Marker
     (end-marker             uint8 4)
@@ -60,6 +62,7 @@
 
 (define-extern ap-verify-game-completed! (function uint symbol))
 
+(define-extern ap-task-received! (function game-task symbol))
 (define-extern ap-track-received! (function symbol symbol))
 (define-extern ap-car-received! (function symbol symbol))
 (define-extern ap-cup-received! (function symbol symbol))
@@ -75,5 +78,3 @@
 (define-extern ap-trap-received! (function symbol symbol))
 
 (define-extern ap-set-connection-status! (function ap-connection-status ap-connection-status))
-
-(define-extern ap-get-local-player (function int net-player))
