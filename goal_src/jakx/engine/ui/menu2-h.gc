@@ -478,6 +478,33 @@
   (none)
   )
 
+(deftype item-second-selection (item-num-selection)
+  ()
+  )
+
+
+;; WARN: Return type mismatch font-color vs none.
+(defmethod update-strings ((this item-second-selection))
+  (let ((t9-0 (method-of-type string-menu update-strings)))
+    (t9-0 this)
+    )
+  (let ((s5-0 (-> this num-info-ptr)))
+    (if s5-0
+        (let ((seconds (-> s5-0 current-num)))
+          (if (< seconds 60)
+            (format (clear (-> this strings data 0 text)) "0:~2,'0D" (-> s5-0 current-num))
+            (format (clear (-> this strings data 0 text)) "1:00" (-> s5-0 current-num))
+          )
+        )
+        )
+    )
+  (if (-> this selected)
+      (set! (-> this strings data 0 color) (-> this info-ptr strings-info 0 font-color-2))
+      (set! (-> this strings data 0 color) (-> this info-ptr strings-info 0 font-color))
+      )
+  (none)
+  )
+
 
 (deftype games-list-selection (string-menu)
   ((selection-index  int8)
