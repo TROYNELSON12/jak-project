@@ -527,6 +527,70 @@
 
 (set! (-> *vibration-menu-info* selection-index) 0)
 
+(define *ap-deathlink-menu-data*
+  (new 'static 'boxed-array :type menu-option-info
+    (new 'static 'menu-option-info :display-name-id (text-id common-on) :sym 'on)
+    (new 'static 'menu-option-info :display-name-id (text-id common-off) :sym 'off)
+    )
+  )
+
+(define *ap-deathlink-menu-info* (new 'static 'menu-selection-struct
+                                :array-ptr (new 'static 'boxed-array :type menu-option-info
+                                  (new 'static 'menu-option-info)
+                                  (new 'static 'menu-option-info)
+                                  )
+                                :last-sym #f
+                                )
+        )
+
+(set! (-> *ap-deathlink-menu-info* array-ptr) *ap-deathlink-menu-data*)
+
+(set! (-> *ap-deathlink-menu-info* selection-index) 0)
+
+(define *ap-deathlink-amnesty-menu-info* (new 'static 'menu-num-info :min 0 :max 25))
+
+(define *ap-traps-menu-data*
+  (new 'static 'boxed-array :type menu-option-info
+    (new 'static 'menu-option-info :display-name-id (text-id common-on) :sym 'on)
+    (new 'static 'menu-option-info :display-name-id (text-id common-off) :sym 'off)
+    )
+  )
+
+(define *ap-traps-menu-info* (new 'static 'menu-selection-struct
+                                :array-ptr (new 'static 'boxed-array :type menu-option-info
+                                  (new 'static 'menu-option-info)
+                                  (new 'static 'menu-option-info)
+                                  )
+                                :last-sym #f
+                                )
+        )
+
+(set! (-> *ap-traps-menu-info* array-ptr) *ap-traps-menu-data*)
+
+(set! (-> *ap-traps-menu-info* selection-index) 0)
+
+(define *ap-trap-duration-menu-info* (new 'static 'menu-num-info :min 0 :max 60))
+
+(define *ap-hero-mode-menu-data*
+  (new 'static 'boxed-array :type menu-option-info
+    (new 'static 'menu-option-info :display-name-id (text-id common-on) :sym 'on)
+    (new 'static 'menu-option-info :display-name-id (text-id common-off) :sym 'off)
+    )
+  )
+
+(define *ap-hero-mode-menu-info* (new 'static 'menu-selection-struct
+                                :array-ptr (new 'static 'boxed-array :type menu-option-info
+                                  (new 'static 'menu-option-info)
+                                  (new 'static 'menu-option-info)
+                                  )
+                                :last-sym #f
+                                )
+        )
+
+(set! (-> *ap-hero-mode-menu-info* array-ptr) *ap-hero-mode-menu-data*)
+
+(set! (-> *ap-hero-mode-menu-info* selection-index) 0)
+
 (define *crash-cam-menu-data*
   (new 'static 'boxed-array :type menu-option-info
     (new 'static 'menu-option-info :display-name-id (text-id common-on) :sym 'on)

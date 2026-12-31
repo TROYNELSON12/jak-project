@@ -423,7 +423,7 @@
                                      (new 'static 'string-info
                                        :offset (new 'static 'vector :z -1.0 :w 1.0)
                                        :pos-z #xffff010
-                                       :id (text-id lobby-secrets-shop-2)
+                                       :id (text-id lobby-archipelago)
                                        :font-scale 0.5
                                        :width -1.0
                                        :height -1.0
@@ -442,7 +442,7 @@
                                    :text-ids #f
                                    :selection-box-width -1
                                    :selection-box-height -1
-                                   :selection-type 'secrets
+                                   :selection-type 'ap-options
                                    :selection-box-offset (new 'static 'vector :w 1.0)
                                    :selection-box-color (new 'static 'rgba :r #x20 :b #x40 :a #x30)
                                    :down-index-modifier 1
@@ -5398,6 +5398,65 @@
     :scale-x 1.0
     )
   )
+
+(define *archipelago-options-menu-info*
+  (new 'static 'base-menu-info
+    :menu-type 'base-menu
+    :children (new 'static 'boxed-array :type base-menu-info
+      (static-menu-pc-banner lobby-archipelago-options)
+      (static-menu-pc-bottom-bar)
+      (static-menu-pc-panel)
+      (new 'static 'base-menu-info
+        :menu-type 'selection-menu-manager
+        :children (new 'static 'boxed-array :type base-menu-info
+          (new 'static 'base-menu-info
+            :menu-type 'selection-menu-manager
+            :children (new 'static 'boxed-array :type base-menu-info
+              (static-menu-pc-list  menu2-deathlink         ap-deathlink         *ap-deathlink-menu-info*          0)
+              (static-menu-pc-num   menu2-deathlink-amnesty ap-deathlink-amnesty *ap-deathlink-amnesty-menu-info*  1 item-num-selection)
+              (static-menu-pc-list  menu2-traps             ap-traps             *ap-traps-menu-info*              2)
+              (static-menu-pc-num   menu2-trap-duration     ap-trap-duration     *ap-trap-duration-menu-info*      3 item-second-selection)
+              (static-menu-pc-list  lobby-hero-mode         ap-hero-mode         *ap-hero-mode-menu-info*          4)
+            )
+            :name-symbol #f
+            :3d-menu-type #f
+            :trans-info #f
+            :joint-index -1
+            :joint-index-2 -1
+            :box-index -1
+            :joints #f
+            :width -1
+            :height -1
+            :scale-y 1.0
+            :scale-x 1.0
+          )
+        )
+        :name-symbol #f
+        :3d-menu-type #f
+        :trans-info #f
+        :joint-index -1
+        :joint-index-2 -1
+        :box-index -1
+        :joints #f
+        :width -1
+        :height -1
+        :scale-y 1.0
+        :scale-x 1.0
+      )
+    )
+    :name-symbol #f
+    :3d-menu-type #f
+    :trans-info #f
+    :joint-index -1
+    :joint-index-2 -1
+    :box-index -1
+    :joints #f
+    :width -1
+    :height -1
+    :scale-y 1.0
+    :scale-x 1.0
+  )
+)
 
 (define *internet-connection*
   (new 'static 'base-menu-info
