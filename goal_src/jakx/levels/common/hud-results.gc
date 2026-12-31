@@ -1092,7 +1092,7 @@
       (let ((a1-5 (-> (the-as hud-item-group (-> this items 8)) items 2))
             (s3-1 (-> (the-as hud-item-group (-> this items 7)) items 2))
             (s4-1 (-> (the-as hud-item-group (-> this items 6)) items 2))
-            (s2-1 (if (and (= *game-mode* 'adventure) (logtest? (-> *game-info* secrets) (game-secrets hero-mode)))
+            (s2-1 (if (and (= *game-mode* 'adventure) (nonzero? (-> *ap-info-jakx* hero-mode)))
                       1
                       0
                       )

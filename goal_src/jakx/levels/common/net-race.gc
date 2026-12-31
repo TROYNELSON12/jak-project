@@ -1718,7 +1718,7 @@
                 (set! (-> s4-1 player-dist) (- (-> sv-256 end-of-race-dist) (-> s4-1 rstate end-of-race-dist)))
                 (set! (-> s4-1 adventure?) (= *game-mode* 'adventure))
                 (cond
-                  ((and (-> s4-1 adventure?) (logtest? (-> *game-info* secrets) (game-secrets hero-mode)))
+                  ((and (-> s4-1 adventure?) (nonzero? (-> *ap-info-jakx* hero-mode)))
                    (set! (-> s4-1 tuning-idx) 0)
                    0
                    )
@@ -2627,7 +2627,7 @@
              (set! (-> s5-1 player-dist) (- (-> s4-0 end-of-race-dist) (-> s5-1 rstate end-of-race-dist)))
              (set! (-> s5-1 adventure?) (= *game-mode* 'adventure))
              (cond
-               ((and (-> s5-1 adventure?) (logtest? (-> *game-info* secrets) (game-secrets hero-mode)))
+               ((and (-> s5-1 adventure?) (nonzero? (-> *ap-info-jakx* hero-mode)))
                 (set! (-> s5-1 tuning-idx) 0)
                 0
                 )
@@ -3331,7 +3331,7 @@
          ((and (not (and (>= (-> this player-id) 0) (< (-> this player-id) 16)))
                (and (= *game-mode* 'adventure)
                     (not (-> *game-info* playing-grand-prix?))
-                    (logtest? (-> *game-info* secrets) (game-secrets hero-mode))
+                    (nonzero? (-> *ap-info-jakx* hero-mode))
                     (= (-> *net-world* task-info task-level) (task-level peak))
                     )
                )

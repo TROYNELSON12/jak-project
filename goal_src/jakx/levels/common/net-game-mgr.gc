@@ -3015,7 +3015,7 @@
   (case *game-mode*
     (('adventure)
      (cond
-       ((logtest? (-> *game-info* secrets) (game-secrets hero-mode))
+       ((nonzero? (-> *ap-info-jakx* hero-mode))
         1.0
         )
        (else

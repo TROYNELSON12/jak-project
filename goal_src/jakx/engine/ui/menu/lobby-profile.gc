@@ -2188,7 +2188,7 @@
                  'new-game
                  (the-as game-save #f)
                  (the-as continue-point #f)
-                 (logtest? (-> *game-info* secrets) (game-secrets hero-mode))
+                 (nonzero? (-> *ap-info-jakx* hero-mode))
                  )
                (copy-string<-string (-> *game-info* save-name) (the-as string *game-name-entered*))
                (go-virtual pre-game-type-menu)

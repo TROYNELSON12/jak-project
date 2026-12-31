@@ -64,7 +64,7 @@
   (cond
     ((or (= arg0 'debug) (= arg0 'level))
      )
-    ((logtest? (-> *game-info* secrets) (game-secrets hero-mode))
+    ((nonzero? (-> *ap-info-jakx* hero-mode))
      (set! (-> *game-info* features) (game-feature))
      (set! (-> *game-info* items) (the-as uint 0))
      (set! (-> *game-info* vehicles) (game-vehicles v-turtle v-snake v-scorpion v-toad v-rhino))
@@ -640,7 +640,7 @@
 
 (defun get-medal-reward-ignore-medal ((arg0 float))
   (let ((v1-0 (get-open-task-node-info))
-        (a0-4 (if (and (= *game-mode* 'adventure) (logtest? (-> *game-info* secrets) (game-secrets hero-mode)))
+        (a0-4 (if (and (= *game-mode* 'adventure) (nonzero? (-> *ap-info-jakx* hero-mode)))
                   1
                   0
                   )
@@ -691,7 +691,7 @@
 
 (defun get-medal-reward ((arg0 float))
   (let ((v1-0 (get-open-task-node-info))
-        (a0-4 (if (and (= *game-mode* 'adventure) (logtest? (-> *game-info* secrets) (game-secrets hero-mode)))
+        (a0-4 (if (and (= *game-mode* 'adventure) (nonzero? (-> *ap-info-jakx* hero-mode)))
                   1
                   0
                   )
@@ -807,7 +807,7 @@
         (s4-0 0)
         )
     (let ((gp-0 (-> s5-0 medals 0)))
-      (let ((s2-0 (if (and (= *game-mode* 'adventure) (logtest? (-> *game-info* secrets) (game-secrets hero-mode)))
+      (let ((s2-0 (if (and (= *game-mode* 'adventure) (nonzero? (-> *ap-info-jakx* hero-mode)))
                       1
                       0
                       )

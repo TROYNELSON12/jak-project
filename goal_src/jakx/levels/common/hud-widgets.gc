@@ -403,7 +403,7 @@
            )
           )
         (let ((s5-0 (get-open-task-node-info))
-              (s4-0 (if (and (= *game-mode* 'adventure) (logtest? (-> *game-info* secrets) (game-secrets hero-mode)))
+              (s4-0 (if (and (= *game-mode* 'adventure) (nonzero? (-> *ap-info-jakx* hero-mode)))
                         1
                         0
                         )
