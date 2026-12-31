@@ -203,5 +203,12 @@
   "1841": "Skip the intro movie and the logo splashes when booting the game.",
   "1842": "Miscellaneous Options.",
   "1843": "Start at Ghost Position",
-  "1844": "Start Time Trials in the same position as the ghost."
+  "1844": "Start Time Trials in the same position as the ghost.",
+
+  "2000": "Archipelago",
+  "2001": "Archipelago Options",
+  "2011": "Deathlink Enabled",
+  "2012": "Deathlink Amnesty",
+  "2013": "Traps Enabled",
+  "2014": "Trap Duration"
 }

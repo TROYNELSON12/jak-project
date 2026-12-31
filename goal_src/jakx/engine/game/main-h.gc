@@ -3685,6 +3685,14 @@
   (menu2-desc-misc-options #x1842)
   (menu2-ghost-same-start #x1843)
   (menu2-desc-ghost-same-start #x1844)
+
+  ;; ap:preserve-this AP TEXT START
+  (lobby-archipelago #x2000)
+  (lobby-archipelago-options #x2001)
+  (menu2-deathlink #x2011)
+  (menu2-deathlink-amnesty #x2012)
+  (menu2-traps #x2013)
+  (menu2-trap-duration #x2014)
 )
 
 ;; ---text-id
