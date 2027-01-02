@@ -421,6 +421,12 @@
   (none)
   )
 
+(defmethod update-strings ((this ap-username-menu))
+  (call-parent-method this)
+  (string<-charp (clear (-> this strings data 0 text)) (-> *ap-info-jakx* slot-name))
+  (none)
+)
+
 (defmethod update-strings ((this pc-option-panel-list))
   (call-parent-method this)
   (let* ((opt (menu-pc-selected-option))

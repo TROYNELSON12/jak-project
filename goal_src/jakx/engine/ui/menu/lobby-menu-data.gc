@@ -111,6 +111,7 @@
 (define *base-menu-info* (new 'static 'base-menu-info
                            :menu-type 'base-menu
                            :children (new 'static 'boxed-array :type base-menu-info
+                             (static-menu-ap-username)
                              (new 'static 'base-menu-info
                                :menu-type 'selection-menu-manager
                                :children (new 'static 'boxed-array :type base-menu-info

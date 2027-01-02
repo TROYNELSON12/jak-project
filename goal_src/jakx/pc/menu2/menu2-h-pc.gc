@@ -111,6 +111,10 @@
   ()
   )
 
+(deftype ap-username-menu (string-menu)
+  ()
+)
+
 (defconstant MENU_PC_CONFIRM_TIME (seconds 5))
 (defconstant MENU_PC_BIND_TIME (seconds 5))
 (defconstant MENU_PC_VISIBLE_ROWS 9)
@@ -665,3 +669,56 @@
        )
      )
   )
+
+(defmacro static-menu-ap-username ()
+  `(new 'static 'string-menu-info
+    :menu-type 'ap-username-menu
+    :children (new 'static 'boxed-array :type base-menu-info
+      (new 'static 'string-menu-info
+        :menu-type 'string-menu
+        :children #f
+        :name-symbol #f
+        :3d-menu-type #f
+        :trans-info #f
+        :joint-index -1
+        :joint-index-2 -1
+        :joints #f
+        :width -1
+        :height -1
+        :scale-y 1.0
+        :scale-x 1.0
+        :sprites-info #f
+        :strings-info (new 'static 'boxed-array :type string-info
+          (static-menu-pc-string lobby-slot-name :scale 0.4 :color font-color-53 :color-2 red)
+          )
+        :text-ids #f
+      )
+    )
+    :name-symbol #f
+    :3d-menu-type "skel-cash-bar"
+    :trans-info (new 'static 'transition-info
+      :enter-anim 3
+      :exit-anim 4
+      :running-anim -1
+      :anim-speed 5.0
+      :3d-offset (new 'static 'vector :y 12288.0 :w 1.0)
+      :enter-alpha 1.0
+      :running-alpha 1.0
+      :exit-alpha 1.0
+      :move-rate 100.0
+    )
+    :joint-index -1
+    :joint-index-2 -1
+    :box-index 1
+    :joints (new 'static 'boxed-array :type int8 6 7 8 9)
+    :width -1
+    :height -1
+    :scale-y 1.0
+    :scale-x 1.0
+    :sprites-info #f
+    :strings-info (new 'static 'boxed-array :type string-info
+      (static-menu-pc-string text-0000 :scale 0.4 :flags (shadow kerning middle middle-vert large draw-3d ff12) :color font-color-52 :color-2 red)
+    )
+    :text-ids #f
+  )
+)

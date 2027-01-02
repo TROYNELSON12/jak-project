@@ -10,6 +10,7 @@
 
 ;; Setup markers
 (charp<-string (-> *ap-info-jakx* end-marker) "end")
+(charp<-string (-> *ap-info-jakx* slot-name) "Please Connect")
 
 ;; ****************************************************************************
 ;; **** This number must match expected_memory_version in MemoryReader.py! ****
