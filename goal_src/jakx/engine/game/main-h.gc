@@ -3687,12 +3687,43 @@
   (menu2-desc-ghost-same-start #x1844)
 
   ;; ap:preserve-this AP TEXT START
-  (lobby-archipelago #x2000)
-  (lobby-archipelago-options #x2001)
-  (menu2-deathlink #x2011)
-  (menu2-deathlink-amnesty #x2012)
-  (menu2-traps #x2013)
-  (menu2-trap-duration #x2014)
+  (lobby-archipelago #x4000)
+  (lobby-archipelago-options #x4001)
+  (lobby-slot-name #x4002)
+
+  (ap-welcome-please-wait #x4005)
+  (ap-connect-and-start #x4006)
+  (ap-wait-for-items #x4007)
+  (ap-error-connecting #x4008)
+  (ap-ready-start #x4009)
+
+  (ap-item-tracker #x4010)
+  (ap-move-tracker #x4011)
+  (ap-deathlink #x4012)
+  (ap-deathlink-amnesty #x4013)
+  (ap-seed-options #x4014)
+
+  (ap-pickupsanity #x4020)
+  (ap-pickupsanity-bundle-size #x4021)
+  (ap-completion-goal #x4022)
+  (ap-traps #x4023)
+  (ap-trap-duration #x4024)
+
+  (ap-pickupsanity-0 #x4200)
+  (ap-pickupsanity-1 #x4201)
+  (ap-pickupsanity-2 #x4202)
+
+  (ap-pickupsanity-label #x4210)
+  (ap-pickupsanity-label-p #x4211)
+
+  (ap-completion-goal-0 #x4220)
+  (ap-completion-goal-1 #x4221)
+  (ap-completion-goal-2 #x4222)
+  (ap-completion-goal-3 #x4223)
+  (ap-completion-goal-4 #x4224)
+  (ap-completion-goal-5 #x4225)
+
+  (ap-desc-placeholder #x4500)
 )
 
 ;; ---text-id

@@ -1,0 +1,101 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;;TODO: Copied from Jak 1, will need to readjust later.
+(define *ap-pickupsanity-bundle-sizes* (new 'static 'boxed-array :type int16 1 2 4 5 6 10 16 20 25 40 50 80 100 125 200 250 400 500 1000 2000))
+
+(define *archipelago-seed-options-menu-info*
+  (static-menu-pc-options-page lobby-archipelago-options
+    (static-menu-pc-carousel-option ap-pickupsanity ap-pickupsanity
+      :desc ap-desc-placeholder
+      :count 3
+      :get (the int(-> *ap-info-jakx* pickupsanity-option))
+      :label (case index
+               ((0) (menu-pc-text ap-pickupsanity-0))
+               ((1) (menu-pc-text ap-pickupsanity-1))
+               ((2) (menu-pc-text ap-pickupsanity-2))
+               )
+      :set (set! (-> *ap-info-jakx* pickupsanity-option) (the uint8 index))
+    )
+    (static-menu-pc-carousel-option ap-pickupsanity-bundle-size ap-pickupsanity-bundle-size
+      :desc ap-desc-placeholder
+      :disable? (zero? (-> *ap-info-jakx* pickupsanity-option))
+      :count (-> *ap-pickupsanity-bundle-sizes* length)
+      :get (menu-pc-array-index *ap-pickupsanity-bundle-sizes* (the int (-> *ap-info-jakx* pickupsanity-bundle)))
+      :label (if (= (-> *ap-pickupsanity-bundle-sizes* index) 1)
+                (string-format (menu-pc-text ap-pickupsanity-label) (-> *ap-pickupsanity-bundle-sizes* index))
+                (string-format (menu-pc-text ap-pickupsanity-label-p) (-> *ap-pickupsanity-bundle-sizes* index))
+                )
+      :set (set! (-> *ap-info-jakx* pickupsanity-bundle) (the uint32 (-> *ap-pickupsanity-bundle-sizes* index)))
+    )
+    (static-menu-pc-carousel-option ap-completion-goal ap-completion-goal
+      :desc ap-desc-placeholder
+      :count 6
+      :get (the int (-> *ap-info-jakx* completion-goal))
+      :label (case index
+               ((0) (menu-pc-text ap-completion-goal-0))
+               ((1) (menu-pc-text ap-completion-goal-1))
+               ((2) (menu-pc-text ap-completion-goal-2))
+               ((3) (menu-pc-text ap-completion-goal-3))
+               ((4) (menu-pc-text ap-completion-goal-4))
+               ((5) (menu-pc-text ap-completion-goal-5))
+               )
+      :set (set! (-> *ap-info-jakx* completion-goal) (the uint8 index))
+    )
+    (static-menu-pc-bool-option ap-traps ap-traps
+      :desc ap-desc-placeholder
+      :get (nonzero? (-> *ap-info-jakx* traps-enabled))
+      :set (set! (-> *ap-info-jakx* traps-enabled) (if val 1 0))
+    )
+    (static-menu-pc-slider-option ap-trap-duration ap-trap-duration
+      :desc ap-desc-placeholder
+      :disable? (zero? (-> *ap-info-jakx* traps-enabled))
+      :min 0.0
+      :max 60.0
+      :step 1.0
+      :fmt "~,,0f"
+      :get (the float (-> *ap-info-jakx* trap-duration))
+      :set (begin
+        (set! (-> *ap-info-jakx* trap-duration) (the float val))
+      )
+    )
+  )
+)
+
+(define *archipelago-options-menu-info*
+  (static-menu-pc-options-page lobby-archipelago-options
+    (static-menu-pc-link-option ap-item-tracker ap-item-tracker *input-options-menu-info-pc*
+      :desc ap-desc-placeholder
+      :disable? #t
+    )
+    (static-menu-pc-link-option ap-move-tracker ap-move-tracker *input-options-menu-info-pc*
+      :desc ap-desc-placeholder
+      :disable? #t
+    )
+    (static-menu-pc-bool-option ap-deathlink ap-deathlink
+      :desc ap-desc-placeholder
+      :get (nonzero? (-> *ap-info-jakx* deathlink-enabled))
+      :set (set! (-> *ap-info-jakx* deathlink-enabled) (if val 1 0))
+    )
+    (static-menu-pc-slider-option ap-deathlink-amnesty ap-deathlink-amnesty
+      :desc ap-desc-placeholder
+      :disable? (zero? (-> *ap-info-jakx* deathlink-enabled))
+      :min 2.0
+      :max 25.0
+      :step 1.0
+      :fmt "~,,0f"
+      :get (the float (-> *ap-info-jakx* deathlink-amnesty))
+      :set (begin
+        (set! (-> *ap-info-jakx* deathlink-amnesty) (the uint8 val))
+      )
+    )
+    (static-menu-pc-link-option ap-seed-options ap-seed-options *archipelago-seed-options-menu-info*
+      :desc ap-desc-placeholder
+    )
+    (static-menu-pc-bool-option lobby-hero-mode ap-hero-mode
+      :desc ap-desc-placeholder
+      :get (nonzero? (-> *ap-info-jakx* hero-mode))
+      :set (set! (-> *ap-info-jakx* hero-mode) (if val 1 0))
+    )
+  )
+)

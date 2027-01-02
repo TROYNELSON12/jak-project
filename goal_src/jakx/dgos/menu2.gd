@@ -2,6 +2,7 @@
  ("3d-menu-elements.o"
   "lobby-menu-data.o"
   "lobby-menu-data-pc.o" ;; added
+  "ap-lobby-menu-data.o" ;; added
   "lobby-menu-manager.o"
   "lobby-scroll.o"
   "lobby-brs.o"

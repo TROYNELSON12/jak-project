@@ -47,10 +47,20 @@
     (deathlink-enabled      uint8)
     (deathlink-amnesty      uint8)
 
+    ;; Move Rando Information
+    (moves-received         uint8 16)
+    (moverando-enabled      uint8)
+
+    ;; Pickupsanity Information
+    (pickupsanity-option    uint8)
+    (pickupsanity-bundle    uint32)
+    (collected-bundle       uint32 32)
+
     ;; Trap Information
     (traps-enabled          uint8)
     (trap-duration          float)
 
+    ;; Difficulty Information
     (hero-mode              uint8)
 
     ;; End Marker

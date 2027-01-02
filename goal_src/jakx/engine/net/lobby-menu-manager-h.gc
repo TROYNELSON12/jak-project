@@ -115,7 +115,6 @@
     adventure-init
     single-event-menu
     options-menu
-    ap-options-menu
     video-options-menu
     (progressive-warning symbol)
     progressive-accept

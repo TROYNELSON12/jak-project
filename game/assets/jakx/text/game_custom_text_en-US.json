@@ -205,10 +205,45 @@
   "1843": "Start at Ghost Position",
   "1844": "Start Time Trials in the same position as the ghost.",
 
-  "2000": "Archipelago",
-  "2001": "Archipelago Options",
-  "2011": "Deathlink",
-  "2012": "Deathlink Amnesty",
-  "2013": "Traps",
-  "2014": "Trap Duration"
+
+
+
+
+  "4000": "Archipelago",
+  "4001": "Archipelago Options",
+  "4002": "Slot Name",
+
+  "4005": "Welcome to ArchipelaGOAL, please wait for the title screen.",
+  "4006": "Connect to Archipelago now.",
+  "4007": "Receiving items, please wait...",
+  "4008": "Error connecting! Please check client.",
+  "4009": "Ready! Press Start to continue.",
+
+  "4010": "Item Tracker",
+  "4011": "Move Tracker",
+  "4012": "Deathlink",
+  "4013": "Deathlink Amnesty",
+  "4014": "Seed Options",
+
+  "4020": "Pickupsanity",
+  "4021": "Pickup Bundle Size",
+  "4022": "Completion Goal",
+  "4023": "Traps",
+  "4024": "Trap Duration",
+
+  "4200": "Disabled",
+  "4201": "(Event + Location)",
+  "4202": "Global",
+
+  "4210": "~D Pickup",
+  "4211": "~D Pickups",
+
+  "4220": "Complete Tutorial",
+  "4221": "Some kind of middle ground here",
+  "4222": "Beat Mizo",
+  "4223": "Gold Adventure",
+  "4224": "1st Everything",
+  "4225": "Pickup Everything",
+
+  "4500": "Description placeholder here"
 }
