@@ -212,6 +212,8 @@
 (define-extern vehicle-weapon-drone-init-by-other (function wvehicle object :behavior vehicle-weapon-drone))
 (define-extern vehicle-antenna-spawn (function vehicle-antenna-init-params vehicle-antenna))
 
+(define *ap-camera-flip?* #f)
+
 ;; DECOMP BEGINS
 
 (defmethod calc-engine-torque ((this wvehicle) (arg0 float) (arg1 float))
@@ -1314,6 +1316,12 @@
              )
         (logior! (-> arg0 flags) (vehicle-controls-flag look-behind))
         )
+    (when *ap-camera-flip?*
+      (if (logtest? (-> arg0 flags) (vehicle-controls-flag look-behind))
+          (logclear! (-> arg0 flags) (vehicle-controls-flag look-behind))
+          (logior! (-> arg0 flags) (vehicle-controls-flag look-behind))
+      )
+    )
     )
   0
   (none)

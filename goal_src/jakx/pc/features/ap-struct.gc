@@ -300,6 +300,21 @@
               (('driver-san-francisco) ;; 2nd person camera trap | TODO: A lot.
 
               )
+              (('ice-cream) ;; TODO freeze token effect
+
+              )
+              (('hot-wheels) ;; TODO tire fire effect
+
+              )
+              (('objects-in-mirror-are-closer-than-they-appear) ;; reverse camera trap
+                (process-spawn-function process
+                  (lambda :behavior process ()
+                    (set! *ap-camera-flip?* #t)
+                    (suspend-for (seconds (-> *ap-info-jakx* trap-duration)))
+                    (set! *ap-camera-flip?* #f)
+                  )
+                )
+              )
               (('slipperyt) ;; slippery trap | TODO: Currently does nothing?
                 (process-spawn-function process
                   (lambda :behavior process ()
